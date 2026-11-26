@@ -10,15 +10,46 @@ export default function App() {
   const [notice, setNotice] = useState('')
   const [listening, setListening] = useState(false)
   const [readAloud, setReadAloud] = useState(true)
+  const [hasReplyAudio, setHasReplyAudio] = useState(false)
   const socketRef = useRef(null)
   const recognitionRef = useRef(null)
   const readAloudRef = useRef(true)
+  const audioRef = useRef(null)
+  const audioUrlRef = useRef(null)
   const bottomRef = useRef(null)
 
-  useEffect(() => {
-    readAloudRef.current = readAloud
-    if (!readAloud && 'speechSynthesis' in window) window.speechSynthesis.cancel()
-  }, [readAloud])
+  function changeReadAloud(enabled) {
+    readAloudRef.current = enabled
+    setReadAloud(enabled)
+    if (!enabled) audioRef.current?.pause()
+  }
+
+  async function playReplyAudio() {
+    const player = audioRef.current
+    const source = audioUrlRef.current
+    if (!player || !source) return
+    try {
+      await player.play()
+    } catch (error) {
+      if (audioUrlRef.current !== source || error.name === 'AbortError') return
+      setNotice(error.name === 'NotAllowedError'
+        ? 'Autoplay is blocked. Select Play last reply.'
+        : 'The reply audio could not be played.')
+    }
+  }
+
+  function receiveReplyAudio(data) {
+    const player = audioRef.current
+    if (!player) return
+    const previousUrl = audioUrlRef.current
+    const source = URL.createObjectURL(new Blob([data], { type: 'audio/wav' }))
+    player.pause()
+    player.src = source
+    audioUrlRef.current = source
+    if (previousUrl) URL.revokeObjectURL(previousUrl)
+    setHasReplyAudio(true)
+    if (readAloudRef.current) void playReplyAudio()
+  }
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
@@ -29,6 +60,7 @@ export default function App() {
     setConnection('connecting')
     setNotice('')
     const socket = new WebSocket(serverUrl)
+    socket.binaryType = 'blob'
     socketRef.current = socket
 
     socket.onopen = () => {
@@ -44,6 +76,10 @@ export default function App() {
     }
     socket.onmessage = (event) => {
       if (socketRef.current !== socket) return
+      if (event.data instanceof Blob) {
+        receiveReplyAudio(event.data)
+        return
+      }
       let data
       try {
         data = JSON.parse(event.data)
@@ -54,10 +90,6 @@ export default function App() {
       if (data.type === 'reply' && typeof data.text === 'string') {
         setMessages((current) => [...current, { role: 'agent', text: data.text }])
         setNotice('')
-        if (readAloudRef.current && 'speechSynthesis' in window) {
-          window.speechSynthesis.cancel()
-          window.speechSynthesis.speak(new SpeechSynthesisUtterance(data.text))
-        }
       } else if (data.type === 'status' && typeof data.text === 'string') {
         setNotice(data.text)
       } else if (data.type === 'error' && typeof data.message === 'string') {
@@ -69,11 +101,17 @@ export default function App() {
   }
 
   useEffect(() => {
+    const player = audioRef.current
     connect()
     return () => {
-      socketRef.current?.close()
+      const socket = socketRef.current
+      socketRef.current = null
+      socket?.close()
       recognitionRef.current?.abort()
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel()
+      player.pause()
+      player.removeAttribute('src')
+      if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current)
+      audioUrlRef.current = null
     }
   }, [])
 
@@ -174,8 +212,14 @@ export default function App() {
               <button className={`mic-button ${listening ? 'active' : ''}`} type="button" onClick={toggleMicrophone} disabled={!SpeechRecognition || connection !== 'connected'} aria-pressed={listening}>
                 <span aria-hidden="true">{listening ? '■' : '●'}</span>{listening ? 'Stop listening' : 'Speak message'}
               </button>
-              <label className="speak-toggle"><input type="checkbox" checked={readAloud} onChange={(event) => setReadAloud(event.target.checked)} /> Read replies aloud</label>
+              <label className="speak-toggle"><input type="checkbox" checked={readAloud} onChange={(event) => changeReadAloud(event.target.checked)} /> Read replies aloud</label>
+              {hasReplyAudio && <button className="reconnect" type="button" onClick={() => {
+                audioRef.current.currentTime = 0
+                setNotice('')
+                void playReplyAudio()
+              }}>Play last reply</button>}
             </div>
+            <audio ref={audioRef} preload="none" hidden />
             {!SpeechRecognition && <p className="support-note">Speech recognition is unavailable in this browser. Typing still works.</p>}
           </div>
         </div>

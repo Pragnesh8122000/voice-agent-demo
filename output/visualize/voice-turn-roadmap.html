@@ -1,0 +1,57 @@
+<section id="voice-turn-roadmap">
+  <style>
+    #voice-turn-roadmap {display:grid; gap:calc(var(--font-size-base) * 1); color:var(--foreground)}
+    #voice-turn-roadmap .voice-choice {justify-self:start; min-width:0; max-width:100%}
+    #voice-turn-roadmap .voice-stages {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:calc(var(--font-size-base) * .85); padding:0; margin:0; list-style:none}
+    #voice-turn-roadmap .voice-stages li {min-width:0; display:grid; align-content:start; gap:calc(var(--font-size-base) * .35)}
+    #voice-turn-roadmap .voice-mark {height:4px; width:100%; background:var(--muted); border-radius:4px}
+    #voice-turn-roadmap .voice-mark.recorded {background:var(--viz-series-1)}
+    #voice-turn-roadmap .voice-stage {font-weight:500}
+    #voice-turn-roadmap p {margin:0}
+    @media(max-width:395px) { #voice-turn-roadmap .voice-stages {grid-template-columns:minmax(0,1fr)} #voice-turn-roadmap .voice-stages li {grid-template-columns:16px minmax(0,1fr); align-items:start; column-gap:10px} #voice-turn-roadmap .voice-mark {grid-row:span 2;margin-top:8px} }
+  </style>
+  <label class="form-label voice-choice">Compare a voice turn
+    <select class="form-select" id="voice-turn-example">
+      <option value="today">Current demo</option>
+      <option value="stop">Visitor interrupts</option>
+      <option value="sources">Visitor asks about a project</option>
+    </select>
+  </label>
+  <ol class="voice-stages" aria-label="Steps in the conversation" aria-live="polite" aria-atomic="true">
+    <li><span class="voice-mark recorded" aria-hidden="true"></span><span class="voice-stage">Browser transcribes</span><span class="text-small text-muted">“How does this work?”</span></li>
+    <li><span class="voice-mark recorded" aria-hidden="true"></span><span class="voice-stage">Python gets a reply</span><span class="text-small text-muted">The full text appears in React.</span></li>
+    <li><span class="voice-mark recorded" aria-hidden="true"></span><span class="voice-stage">WAV plays</span><span class="text-small text-muted">Fish Audio returns the whole recording.</span></li>
+  </ol>
+  <script>
+    (() => {
+      const root = document.getElementById('voice-turn-roadmap');
+      const example = root.querySelector('select');
+      const labels = root.querySelectorAll('.voice-stage');
+      const details = root.querySelectorAll('.voice-stages .text-small');
+      const scenarios = {
+        today: [
+          ['Browser transcribes', '“How does this work?”'],
+          ['Python gets a reply', 'The full text appears in React.'],
+          ['WAV plays', 'Fish Audio returns the whole recording.']
+        ],
+        stop: [
+          ['Visitor cuts in', '“Actually, just tell me what Python does.”'],
+          ['Old audio stops', 'The browser clears playback. Python cancels the first reply.'],
+          ['New reply plays', '“Python gets the answer and turns it into speech.”']
+        ],
+        sources: [
+          ['Visitor asks', '“What powers Voice Lab?”'],
+          ['Python finds a source', 'The search finds the approved Voice Lab project note.'],
+          ['Agent answers', '“Python and FastAPI.” The project link appears in the chat.']
+        ]
+      };
+      function render() {
+        scenarios[example.value].forEach(([label, detail], index) => {
+          labels[index].textContent = label;
+          details[index].textContent = detail;
+        });
+      }
+      example.addEventListener('change', render);
+    })();
+  </script>
+</section>

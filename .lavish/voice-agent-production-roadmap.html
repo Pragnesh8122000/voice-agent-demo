@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Lab | From local prototype to public portfolio demo</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#18323b;background:#e8f1f1;--ink:#18323b;--muted:#45636a;--teal:#076b71;--line:#c9dddd;--soft:#eef6f6;--amber:#f9eddc;--white:#fff;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font-size:16px;line-height:1.52}
+.sheet{width:min(100%,830px);min-height:1080px;margin:20px auto;padding:45px 60px 34px;background:var(--white);display:flex;flex-direction:column}
+main{min-width:0}
+h1,h2,h3,p,figure,ol,ul{margin:0}
+h1,h2,h3{line-height:1.12;letter-spacing:-.035em}
+h1{font-size:58px;max-width:655px}
+h2{font-size:41px;margin:.16em 0 .3em}
+h3{font-size:21px;margin:0 0 7px}
+p+p{margin-top:9px}
+.intro{font-size:19px;line-height:1.43;color:var(--muted);max-width:650px}
+.kicker{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--teal);margin-bottom:10px}
+.rule{height:1px;border:0;background:var(--line);margin:16px 0}
+.foot{margin-top:auto;display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:9px;font-size:11px;color:var(--muted);letter-spacing:.035em}
+.panel{background:var(--soft);padding:14px 18px;border-radius:12px;margin:13px 0}
+.panel.warm{background:var(--amber)}
+.panel p{margin:0}
+.block{margin:14px 0 16px;break-inside:avoid}
+.block p{margin-bottom:7px}
+.small{font-size:13px;color:var(--muted)}
+.refs{font-size:12px;color:var(--muted);margin:4px 0 12px}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.grid>*{min-width:0}
+ul{padding-left:19px}
+li+li{margin-top:5px}
+ol.route{list-style:none;padding:0;counter-reset:phase}
+.route li{display:grid;grid-template-columns:31px minmax(0,1fr);align-items:start;gap:11px;padding:9px 0;border-top:1px solid var(--line);counter-increment:phase;margin:0}
+.route li::before{content:counter(phase, decimal-leading-zero);font-size:12px;font-weight:800;color:var(--teal);background:var(--soft);border-radius:50%;display:grid;place-items:center;width:30px;height:30px}
+.route strong{display:block;line-height:1.25}
+.route span{color:var(--muted);font-size:14px}
+.table{width:100%;border-collapse:collapse;margin:9px 0 12px;font-size:14px;line-height:1.37}
+.table th,.table td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:8px 9px}
+.table th{color:var(--teal);font-size:12px;font-weight:800}
+.table td:first-child{width:24%;font-weight:700}
+#audit .table td:first-child{width:19%}
+#audit .table td:last-child{width:24%}
+code{font-size:.89em;overflow-wrap:anywhere}
+figure{margin:13px 0;break-inside:avoid}
+figure img{max-width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+figcaption{font-size:12px;line-height:1.4;color:var(--muted);margin-top:6px}
+svg{display:block;width:100%;height:auto;color:var(--teal)}
+svg .shape{fill:var(--soft);stroke:var(--line)}
+svg .accent{fill:var(--teal)}
+svg .stroke{stroke:currentColor;fill:none;stroke-width:2}
+svg text{fill:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:17px}
+svg .white{fill:#fff}
+svg .major{font-weight:700}
+svg .minor{font-size:14px;fill:var(--muted)}
+.dialog{display:grid;gap:7px;margin:8px 0 12px}
+.dialog p{margin:0;background:var(--soft);border-radius:8px;padding:8px 12px;font-size:15px}
+.dialog p:nth-child(odd){background:#e4f0f0}
+.dialog b{color:var(--teal)}
+.sourcelist{display:grid;gap:9px;margin:13px 0}
+.sourcelist p{margin:0}
+.hero-art{margin:23px 0 18px}
+.tinygap{margin-top:7px}
+.break{overflow-wrap:anywhere}
+@media(max-width:640px){.sheet{padding:26px 20px;min-height:auto;margin:10px auto}.foot{margin-top:25px}.grid{grid-template-columns:minmax(0,1fr)}h1{font-size:41px}h2{font-size:32px}.intro{font-size:17px}.table th,.table td{padding:7px 5px}.desktop-art{display:none}}
+@media print{@page{size:A4;margin:0}body{background:#fff;font-size:10.8pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet{width:210mm;height:296.5mm;min-height:0;margin:0;padding:12mm 14mm 9mm;break-after:page}.sheet:last-of-type{break-after:auto}h1{font-size:42pt}h2{font-size:31pt}.intro{font-size:14pt}.foot{flex-shrink:0}.block{margin:11px 0 12px}.dialog{gap:6px}#foundation figure img{max-width:260px;width:100%}}
+</style>
+</head>
+<body>
+<main>
+<section class="sheet" id="roadmap">
+  <p class="kicker">Voice Lab / Portfolio roadmap</p>
+  <h1>From local prototype to public voice demo</h1>
+  <p class="intro" style="margin-top:12px">A learning and implementation plan for the Python, FastAPI and React project. Give clients and recruiters a link where they can ask about your work and hear a short, sourced answer.</p>
+  <figure class="hero-art">
+    <svg viewBox="0 0 690 112" role="img" aria-labelledby="hero-title">
+      <title id="hero-title">A visitor asks aloud, the Python service finds a portfolio fact, and the reply comes back as speech and text.</title>
+      <defs><marker id="hero-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#076b71"/></marker></defs>
+      <rect class="shape" x="1" y="7" rx="14" width="199" height="96"/><rect class="accent" x="246" y="7" rx="14" width="198" height="96"/><rect class="shape" x="490" y="7" rx="14" width="199" height="96"/>
+      <path class="stroke" marker-end="url(#hero-arrow)" d="M207 55H236"/><path class="stroke" marker-end="url(#hero-arrow)" d="M451 55H480"/>
+      <path class="stroke" stroke-linecap="round" d="M84 45v8m8-15v22m8-26v30m8-26v22m8-15v8"/>
+      <path d="M331 34h27v27h-27zm6 8h15m-15 6h15m-15 6h9" stroke="#fff" stroke-width="1.5" fill="none"/>
+      <path class="stroke" stroke-linejoin="round" d="M574 38h31v20h-20l-7 6v-6h-4zM580 45h18m-18 6h12"/>
+      <text class="major" x="100" y="82" text-anchor="middle">Ask a question</text><text class="major white" x="345" y="82" text-anchor="middle">Find a source</text><text class="major" x="590" y="82" text-anchor="middle">Hear the answer</text>
+    </svg>
+  </figure>
+  <ol class="route">
+    <li><div><strong>Stabilize the chat and add basic measurements</strong><span>Validate messages, isolate sessions and handle problems without losing the conversation.</span></div></li>
+    <li><div><strong>Send microphone audio through Python</strong><span>Start with one recorded clip so you can debug it from capture to transcript.</span></div></li>
+    <li><div><strong>Stream replies and let the visitor interrupt</strong><span>Teach the app to stop an old reply before it tries to detect a spoken interruption.</span></div></li>
+    <li><div><strong>Shape how the agent speaks</strong><span>Keep answers short, clear and easy to redirect. Compare voices using the same scripts.</span></div></li>
+    <li><div><strong>Answer from your portfolio with sources</strong><span>Build a simple search baseline, then use LangChain for retrieval and compare results.</span></div></li>
+    <li><div><strong>Launch a small, measured public demo</strong><span>Test real devices, limit usage, deploy with HTTPS and review early traffic.</span></div></li>
+    <li><div><strong>Learn LangGraph through one real workflow</strong><span>Add a project comparison flow if it improves the experience enough to keep.</span></div></li>
+  </ol>
+  <div class="panel"><p><b>First checkpoint.</b> Send invalid input, a provider timeout, then a good question. The same tab should recover, and you should be able to see what happened.</p></div>
+  <footer class="foot"><span>Working tree reviewed 25 November 2026</span><span>01 / 08</span></footer>
+</section>
+<section class="sheet" id="audit">
+  <p class="kicker">Repository audit</p>
+  <h2>What works today</h2>
+  <p class="intro">You have a full voice round trip in the local working tree. The browser converts speech to text. Python gets the answer and requests a WAV file.</p>
+  <table class="table">
+    <thead><tr><th scope="col">Area</th><th scope="col">What the code does</th><th scope="col">Where to read</th></tr></thead>
+    <tbody>
+      <tr><td>React chat</td><td>Typed messages, a transcript, connection status, manual reconnect and a text path when speech recognition is unavailable.</td><td><code>src/App.jsx</code><br><span class="small">58 to 100, 118 to 159</span></td></tr>
+      <tr><td>Speech input</td><td>One final English (US) transcript via browser SpeechRecognition. React sends text to FastAPI.</td><td><code>src/App.jsx</code><br><span class="small">132 to 159</span></td></tr>
+      <tr><td>Python &amp; model</td><td>One message at a time on <code>/ws</code>. OpenRouter receives the latest message and a fixed friendly prompt. Chat history lives in the UI.</td><td><code>backend/main.py</code><br><span class="small">13 to 32</span><br><code>backend/llm.py</code><br><span class="small">11 to 35</span></td></tr>
+      <tr><td>Spoken reply</td><td>Python sends reply text, then a complete Fish Audio WAV. React has read aloud, replay and a manual play prompt when autoplay is blocked.</td><td><code>backend/tts.py</code><br><span class="small">16 to 29</span><br><code>src/App.jsx</code><br><span class="small">21 to 52</span></td></tr>
+    </tbody>
+  </table>
+  <figure>
+    <img src="voice-lab-exchange.png" alt="Current Voice Lab React screen showing a completed typed exchange.">
+    <figcaption>Cropped view of the local conversation. The browser connected to the FastAPI app. OpenRouter and Fish Audio responses were mocked, and a local WAV fixture was used for playback.</figcaption>
+  </figure>
+  <p class="small"><b>Verified on this review.</b> Vite production build passed. Local Chromium handled a typed exchange and WAV playback at desktop and mobile widths, including a mobile run with speech recognition disabled. Live providers and a physical microphone were outside this check.</p>
+  <div class="panel"><p><b>Working tree detail.</b> Current TTS changes are local and <code>backend/tts.py</code> is untracked. The tracked revision is <code>0ea700d</code>. The README and learning guide still describe earlier behavior, and the backend environment example lists only OpenRouter settings.</p></div>
+  <footer class="foot"><span>Voice Lab / Repository audit</span><span>02 / 08</span></footer>
+</section>
+<section class="sheet" id="foundation">
+  <p class="kicker">Steps 1 and 2 / Python foundations</p>
+  <h2>Make a turn dependable</h2>
+  <section class="block">
+    <h3>1. Validate, recover and measure</h3>
+    <p><b>Learn.</b> Practice typed request data with Pydantic, handling timeouts and using FastAPI’s startup and shutdown hooks. Write the Python path yourself, then explain how a valid message moves through it.</p>
+    <p><b>Build.</b> Check event type, trimmed text and size. Give each conversation and each turn a generated ID. Add a bounded history per connection, an explicit reset, one active turn per visitor and a total time limit. Reuse one HTTP client per app process. Handle model and speech errors per turn, and keep the written reply available if speech fails. Document the Python version, dependencies and required settings in a fresh setup guide.</p>
+    <p><b>Measure from here.</b> Record outcome, failure stage and elapsed time using a turn ID. Capture browser readiness, play start and disconnect events. Keep visitor text, audio and provider keys out of routine logs.</p>
+    <p><b>Pass when.</b> A bad message and a provider timeout both recover in the same connection. Two tabs have separate history. Restart and reset behave as documented. A fresh checkout can run the setup and tests with mocked providers.</p>
+    <p class="refs"><a href="https://fastapi.tiangolo.com/advanced/events/">FastAPI app lifecycle</a> · <a href="https://fastapi.tiangolo.com/advanced/testing-websockets/">FastAPI WebSocket testing</a></p>
+  </section>
+  <section class="block">
+    <h3>2. Move speech recognition into the Python path</h3>
+    <p><b>Learn.</b> Ask for microphone permission, record a short clip and inspect its actual audio format. Practice sending bytes and reading a transcript from a speech provider.</p>
+    <p><b>Build.</b> Start with a Record button and an explicit stop. React records a bounded clip, Python sends it to one speech-to-text provider, then returns the transcript through the same turn flow as typed input. Pick the provider after a small trial on your devices and accents. Handle denied permission, silence and an unsupported format. Keep typing visible throughout.</p>
+    <p><b>Pass when.</b> A physical phone and laptop transcribe a real clip over HTTPS. A rejected or silent clip gets a clear message. The user can type immediately if recording fails.</p>
+    <p class="refs"><a href="https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia">MDN microphone access</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder">MDN recording audio</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition">MDN browser speech recognition</a></p>
+  </section>
+  <div class="grid">
+    <figure style="margin:3px 0 8px"><img src="voice-lab-fallback.png" alt="Actual mobile composer with the typing field, Send button and a notice that speech recognition is unavailable."><figcaption>Existing text fallback, captured in mobile-sized Chromium with browser recognition disabled.</figcaption></figure>
+    <div class="panel" style="margin:3px 0 8px"><h3>Try this in two tabs</h3><p>In tab A, say or type “Call me Sam.” Then ask “What should you call me?” In tab B, ask the same question. Tab A should remember Sam. Tab B should ask for a name.</p></div>
+  </div>
+  <footer class="foot"><span>Voice Lab / Learning checkpoints</span><span>03 / 08</span></footer>
+</section>
+<section class="sheet" id="voice">
+  <p class="kicker">Steps 3 and 4 / Conversation</p>
+  <h2>Let people talk naturally</h2>
+  <section class="block">
+    <h3>3. Add Stop, then streaming and spoken interruption</h3>
+    <p><b>Learn.</b> A Python task lets receiving and answering happen independently. Cancelling a task stops local work. Late text or audio still needs to be ignored by turn ID.</p>
+    <p><b>Build in three passes.</b> First, wire a Stop button to stop browser playback and cancel the server turn. Keep receiving messages while the answer runs. Cancel on disconnect and close provider streams where supported. Second, stream model text, then send complete phrases to speech synthesis and play audio chunks in order. Cap queued audio. Third, try streaming speech input and detect when a new utterance starts or ends. Begin with the existing socket for the learning exercise. Compare a WebRTC voice stack such as LiveKit if mobile network and echo tests justify a transport change.</p>
+    <p><b>Pass when.</b> Stop immediately silences the local player. No late chunk restarts it. A new question gets a new answer. Test during model generation, while speaking, after reconnect and with speaker echo or background noise.</p>
+    <p class="refs"><a href="https://docs.python.org/3/library/asyncio-task.html">Python tasks and cancellation</a> · <a href="https://openrouter.ai/docs/api_reference/streaming">OpenRouter streaming</a> · <a href="https://docs.livekit.io/agents/logic/turns/">LiveKit turn detection</a></p>
+    <p class="small"><b>Runnable bots to study.</b> Try the LiveKit browser quickstart and Pipecat’s browser bot with their required setup. Compare what happens when you pause mid-sentence and when you speak over a reply. <a href="https://docs.livekit.io/agents/start/voice-ai/">LiveKit quickstart</a> · <a href="https://github.com/pipecat-ai/docs/blob/main/pipecat/get-started/quickstart.mdx">Pipecat quickstart</a></p>
+  </section>
+  <figure>
+    <svg viewBox="0 0 690 105" role="img" aria-labelledby="interrupt-title">
+      <title id="interrupt-title">Interruption flow: stop the player, cancel the old turn and discard its late audio, then answer the new question.</title>
+      <defs><marker id="stop-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#076b71"/></marker></defs>
+      <rect class="shape" x="1" y="12" width="199" height="69" rx="12"/><rect class="shape" x="246" y="12" width="198" height="69" rx="12"/><rect class="accent" x="490" y="12" width="199" height="69" rx="12"/>
+      <path class="stroke" d="M208 47H236" marker-end="url(#stop-arrow)"/><path class="stroke" d="M452 47H480" marker-end="url(#stop-arrow)"/>
+      <text class="major" x="100" y="42" text-anchor="middle">Silence playback</text><text class="minor" x="100" y="63" text-anchor="middle">In the browser</text>
+      <text class="major" x="345" y="42" text-anchor="middle">Cancel old turn</text><text class="minor" x="345" y="63" text-anchor="middle">Drop late audio</text>
+      <text class="major white" x="590" y="42" text-anchor="middle">Answer new turn</text><text class="white" x="590" y="63" text-anchor="middle" style="font-size:14px">Start with a fresh ID</text>
+    </svg>
+    <figcaption>A spoken interruption uses the same cancellation path as the Stop button.</figcaption>
+  </figure>
+  <section class="block">
+    <h3>4. Give the bot a speaking style</h3>
+    <p><b>Learn and build.</b> Write one voice style guide. Start with the answer, use short sentences and expand on request. Spell or pronounce names intentionally. Test Fish Audio’s voice or delivery controls for the selected model. Keep spoken delivery cues out of the visible transcript, and use a voice you have permission to use.</p>
+    <p><b>Pass when.</b> Listen to the same five questions on phone speakers and headphones. Compare pacing, clarity, pronunciation and length. Save the approved script set for future changes.</p>
+    <p class="refs"><a href="https://github.com/fishaudio/docs/blob/main/.mintlify/skills/fish-audio-api/SKILL.md">Fish Audio streaming and delivery controls</a></p>
+  </section>
+  <div class="dialog" aria-label="Scripted interruption example">
+    <p><b>Visitor.</b> “Walk me through the architecture.”</p>
+    <p><b>Visitor interrupts.</b> “Actually, just tell me what the Python server does.”</p>
+    <p><b>Agent.</b> “It takes the question, gets a model reply and turns that reply into audio.”</p>
+  </div>
+  <footer class="foot"><span>Voice Lab / Scripted target behavior</span><span>04 / 08</span></footer>
+</section>
+<section class="sheet" id="knowledge">
+  <p class="kicker">Step 5 / Portfolio knowledge</p>
+  <h2>Make answers verifiable</h2>
+  <p class="intro">Give the bot a small set of approved project notes it can search. Recruiters should be able to open the source behind a claim.</p>
+  <section class="block">
+    <h3>5. Build retrieval first, then learn LangChain</h3>
+    <p><b>Learn.</b> Retrieval augmented generation, or RAG, means looking up useful passages before asking the language model to answer. A citation shows where a fact came from. Conversation history helps with follow-up questions, while project notes supply the facts.</p>
+    <p><b>Build.</b> Write short Markdown pages for your public projects, role, stack, decisions and links. Include AI Bestie only through information you approve for public use. Start with a simple keyword search in Python. Then use LangChain’s document and search components to try search by meaning against the same questions. Keep one search before one answer. Return real links from the selected documents as separate source data, and use a clear fallback when no passage supports a claim.</p>
+    <p><b>Pass when.</b> A small reference set covers direct facts, follow-ups, ambiguous project names and out-of-scope questions. Check whether search found the right passage, whether the answer matches it and whether the link opens. Compare both search methods on answer quality and response time. Use the better fit for launch.</p>
+    <p class="refs"><a href="https://docs.langchain.com/oss/python/langchain/knowledge-base">LangChain semantic search tutorial</a> · <a href="https://docs.langchain.com/langsmith/evaluation-types">LangSmith evaluation patterns</a></p>
+  </section>
+  <figure>
+    <svg viewBox="0 0 690 115" role="img" aria-labelledby="rag-title">
+      <title id="rag-title">Search approved project notes, give the language model the matching text and show the answer with a source link.</title>
+      <defs><marker id="rag-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#076b71"/></marker></defs>
+      <rect class="shape" x="1" y="12" width="199" height="76" rx="12"/><rect class="shape" x="246" y="12" width="198" height="76" rx="12"/><rect class="accent" x="490" y="12" width="199" height="76" rx="12"/>
+      <path class="stroke" d="M208 50H236" marker-end="url(#rag-arrow)"/><path class="stroke" d="M452 50H480" marker-end="url(#rag-arrow)"/>
+      <text class="major" x="100" y="46" text-anchor="middle">Search the notes</text><text class="minor" x="100" y="68" text-anchor="middle">Approved public facts</text>
+      <text class="major" x="345" y="46" text-anchor="middle">Write the answer</text><text class="minor" x="345" y="68" text-anchor="middle">Use matching passages</text>
+      <text class="major white" x="590" y="46" text-anchor="middle">Show the source</text><text class="white" x="590" y="68" text-anchor="middle" style="font-size:14px">Speak the short version</text>
+    </svg>
+  </figure>
+  <div class="dialog" aria-label="Scripted portfolio questions">
+    <p><b>Visitor.</b> “How is this different from AI Bestie?”</p>
+    <p><b>Agent.</b> “Voice Lab uses Python and FastAPI for the backend. AI Bestie uses Node.js. Both have a React interface.” <b>On screen:</b> Voice Lab · AI Bestie project note.</p>
+    <p><b>Visitor.</b> “How many people use AI Bestie?”</p>
+    <p><b>Agent.</b> “I don’t have a published usage count. I can explain how the two apps differ or what Voice Lab does.”</p>
+  </div>
+  <p class="small">Scripted examples use the project details provided for this plan. The AI Bestie source label represents a future approved project note.</p>
+  <footer class="foot"><span>Voice Lab / Scripted target behavior</span><span>05 / 08</span></footer>
+</section>
+<section class="sheet" id="release">
+  <p class="kicker">Step 6 / Public release</p>
+  <h2>Make the link safe to share</h2>
+  <p class="intro">Start with a small guest demo for one visitor at a time per conversation. Let people try it without creating an account.</p>
+  <section class="block">
+    <h3>Build the guest experience</h3>
+    <p>Put the demo on your portfolio with “Ask about my work,” three example questions and clear Speak, Stop and Type controls. Add visible text for every spoken reply, a link to the project and an accessible keyboard path. Replace development copy and explain which speech and model services process input before microphone use. Retain no raw audio or transcripts in app storage by default, and verify what chosen providers retain.</p>
+  </section>
+  <section class="block">
+    <h3>Set limits before opening access</h3>
+    <p>Serve React and FastAPI over HTTPS and a secure WebSocket, ideally on one origin to keep deployment simple. Use server-only secrets, check the WebSocket origin, establish short guest sessions, and limit connections, turns, message size, recording length and total spend. Use a host that supports WebSocket upgrades and idle limits. Add a health check, a preview deploy, a rollback path and a way to switch off paid voice features. Keep a static example exchange available during outages.</p>
+    <p class="refs"><a href="https://fastapi.tiangolo.com/deployment/https/">FastAPI HTTPS deployment</a></p>
+  </section>
+  <section class="block">
+    <h3>Test before sharing the link</h3>
+    <ul>
+      <li><b>Automated.</b> Run Python tests with mocked providers and browser tests for messages, Stop, text fallback, disconnect, guest limits and independent tabs. Add a low-cost deployed smoke check.</li>
+      <li><b>Real devices.</b> Try iOS Safari, Android Chrome and a desktop browser using the live demo URL. Check denied permission, muted or blocked playback, speaker echo, slow Wi-Fi and reconnect. Verify text still works.</li>
+      <li><b>Guest trial.</b> Ask a few people to start a conversation, ask a follow-up, interrupt or use Stop, and open a source. Observe where they get stuck before sharing widely.</li>
+    </ul>
+  </section>
+  <div class="panel warm">
+    <h3>Release gate</h3>
+    <p>Every trial device can complete a typed turn. Supported voice paths pass a real microphone test. If spoken interruption is unreliable on a device, keep the explicit Stop and record controls available and describe support clearly. Confirm limits, fallback and rollback in the deployed environment before sharing the link.</p>
+  </div>
+  <div class="dialog">
+    <p><b>When the microphone is denied.</b> “Microphone access is off. You can still type your question below.”</p>
+    <p><b>When audio fails.</b> “I couldn’t play that reply. You can read the answer here.”</p>
+  </div>
+  <footer class="foot"><span>Voice Lab / Launch checklist</span><span>06 / 08</span></footer>
+</section>
+<section class="sheet" id="measure">
+  <p class="kicker">Start in step 1 / Use after launch</p>
+  <h2>Measure what visitors feel</h2>
+  <p class="intro">A metric tells you how often something happens. A trace shows where one turn spent time. A log records what happened at a particular step.</p>
+  <table class="table">
+    <thead><tr><th scope="col">Measure</th><th scope="col">How to read it</th></tr></thead>
+    <tbody>
+      <tr><td>Time to first sound</td><td>End of the visitor’s speech to browser playback start. Use one browser clock where observable. For recorded clips, mark the moment they press Stop. For typed turns, measure send to visible text separately. Track the midpoint and slower tail, commonly p50 and p95.</td></tr>
+      <tr><td>Interruption time</td><td>Separately record button press to playback stop and detected speech to playback stop. Also count false stops and cases where old audio resumes.</td></tr>
+      <tr><td>Completed turns</td><td>Count completed text and voice turns separately. Split failed turns by connection, transcription, model, speech generation and playback. Keep visitor cancellations separate from errors.</td></tr>
+      <tr><td>Spend and load</td><td>Track cost or estimated usage per completed session, active connections and budget rejections. Track model, speech and hosting usage separately when available.</td></tr>
+      <tr><td>Answer quality</td><td>Rerun a fixed set of questions after a change. Review factual accuracy, correct source link, reasonable fallback and spoken clarity.</td></tr>
+    </tbody>
+  </table>
+  <section class="block">
+    <h3>Start with a trace you can follow</h3>
+    <p>Connect the browser events and Python events with the same random turn ID. Add OpenTelemetry spans as stages arrive: transcription, retrieval, model, speech and playback acknowledgment. Keep exact IDs in logs or traces and use broad categories in metric labels. Keep telemetry private, with short retention and audio or user text excluded by default.</p>
+    <p class="refs"><a href="https://opentelemetry.io/docs/concepts/signals/">OpenTelemetry signals</a> · <a href="https://opentelemetry.io/docs/languages/python/">OpenTelemetry for Python</a> · <a href="https://docs.livekit.io/reference/agents/session-traces/">LiveKit examples of voice timing</a></p>
+  </section>
+  <div class="panel">
+    <h3>Example investigation</h3>
+    <p>Suppose slow turns have normal model times but a long wait before sound starts. Open a few traces, compare the speech service delay with the browser’s playback delay, then test shorter phrases or a playback change. Rerun the same questions and compare the timings and speaking quality before keeping the change.</p>
+  </div>
+  <p class="small">Use the first repeatable device runs to set a latency and cost budget. Show sample count and test conditions alongside any portfolio result.</p>
+  <footer class="foot"><span>Voice Lab / Improving the demo</span><span>07 / 08</span></footer>
+</section>
+<section class="sheet" id="extension">
+  <p class="kicker">Step 7 / After the core demo</p>
+  <h2>Give LangGraph one job</h2>
+  <p class="intro">Learn LangGraph with a workflow that remembers where it is and chooses among clear next steps. Keep the audio Stop control in the real-time conversation path.</p>
+  <section class="block">
+    <h3>Build a guided project comparison</h3>
+    <p><b>Learn.</b> A graph stores the current information and runs a step, then chooses which step comes next. Sketch the flow in plain Python first: clarify the topic, look up approved notes for both projects, and answer with two source links or explain what information is missing.</p>
+    <p><b>Build.</b> Recreate the flow with LangGraph. Keep state isolated per visitor, cap repeated steps and give the graph a timeout. Leave ordinary portfolio questions on the simpler search-and-answer path. Only persist workflow state if a visitor genuinely needs to resume later.</p>
+    <p><b>Pass when.</b> The comparison handles a vague question, a clear question and a missing project note. Keep it if it improves the scripted visitor trial while meeting the latency and cost budget.</p>
+    <p class="refs"><a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph overview and workflow concepts</a></p>
+  </section>
+  <div class="dialog">
+    <p><b>Visitor.</b> “Compare your two voice apps.”</p>
+    <p><b>Agent.</b> “Would you like to compare the technology or what each app can do?”</p>
+    <p><b>Visitor.</b> “Technology.”</p>
+    <p><b>Agent.</b> “Voice Lab has a Python and FastAPI backend. AI Bestie has a Node.js backend. Both use React. I’ve put the project notes on screen.”</p>
+  </div>
+  <hr class="rule">
+  <h3>A repeatable way to learn each step</h3>
+  <ol class="route">
+    <li><div><strong>Try the smallest Python exercise</strong><span>Use a fixture or script before wiring the browser.</span></div></li>
+    <li><div><strong>Connect it to one real turn</strong><span>Add the success case, one failure case and a visible recovery.</span></div></li>
+    <li><div><strong>Record the evidence</strong><span>Update LEARNING_PATH.md with what you wrote, how you tested it and the decision you made.</span></div></li>
+  </ol>
+  <div class="panel"><p><b>Portfolio case study.</b> Show the live demo, architecture, your Python contribution, one problem you measured and the change you made. Use AI Bestie as a reference for expected behavior while writing and explaining this Python version yourself.</p></div>
+  <footer class="foot"><span>Voice Lab / Scripted target behavior</span><span>08 / 08</span></footer>
+</section>
+</main>
+</body>
+</html>

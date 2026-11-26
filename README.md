@@ -16,3 +16,5 @@ React sends `{"type":"message","text":"Hello"}` as a WebSocket JSON message. You
 The microphone currently uses browser speech recognition to make text, then sends the same message. The browser can read replies aloud. Browser speech recognition has limited support and can send audio to a browser provider; typing works everywhere. Later, you can move speech processing into Python.
 
 See [LEARNING_PATH.md](LEARNING_PATH.md) for the living guide: setup, WebSockets, validation, OpenRouter exercises, debugging, and the remaining voice milestones. You write the Python implementation.
+
+python -m uvicorn main:app --reload --port 8000
